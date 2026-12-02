@@ -1,0 +1,10 @@
+[package]
+name = "gossip-hello"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.54.1", features = ["full"] }
+libp2p = { version = "0.57.1", features = [ "tokio", "gossipsub", "mdns", "noise", "macros", "tcp", "yamux", "quic"] }
+tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
+futures = "0.3.34"
