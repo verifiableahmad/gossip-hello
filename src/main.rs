@@ -102,7 +102,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
                         // Must be report, so we do nothing
                         match command {
                             "report" => {
-
+                                // Dump all peers with their topics
+                                let ps = swarm.behaviour().gossipsub.all_peers();
+                                for p in ps {
+                                    println!("Connected peers:");
+                                    println!("Peer: {}", p.0);
+                                    println!("Topics: {:?}", p.1)
+                                }
                             }
                             _ => {
                                 println!("Command is invalid or wrong set of arguments")
